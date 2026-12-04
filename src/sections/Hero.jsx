@@ -16,7 +16,7 @@ const Hero = () => {
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="" />
+        <img src="/images/bg.png" alt="" aria-hidden="true" />
       </div>
 
       <div className="hero-layout">
@@ -35,7 +35,7 @@ const Hero = () => {
                       >
                         <img
                           src={word.imgPath}
-                          alt="person"
+                          alt={word.text}
                           className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
                         />
                         <span>{word.text}</span>
@@ -49,7 +49,7 @@ const Hero = () => {
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none max-w-md md:max-w-lg lg:max-w-xl leading-relaxed break-words">
-              Hi, I’m Aryan, a React and Three.js developer who loves crafting
+              Hi, I’m Aryan Kumar Mohapatra, a React and Three.js developer who loves crafting
               immersive 3D experiences and bringing creative ideas to life
               through code.
             </p>

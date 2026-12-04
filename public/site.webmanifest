@@ -1,0 +1,12 @@
+{
+  "name": "Aryan Kumar Mohapatra — Portfolio",
+  "short_name": "Aryan K. Mohapatra",
+  "description": "Portfolio of Aryan Kumar Mohapatra, Software Engineer (React & Three.js).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020310",
+  "theme_color": "#020310",
+  "icons": [
+    { "src": "/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

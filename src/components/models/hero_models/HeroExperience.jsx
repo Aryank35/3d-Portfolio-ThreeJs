@@ -1,63 +1,60 @@
 import { OrbitControls, Preload } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 
-import { Room } from "./Room";
-import HeroLights from "./HeroLights";
+import { Avatar } from "./Avatar";
+import AvatarLights from "./AvatarLights";
+import CodePanel from "./CodePanel";
+import CodeGlyphs from "./CodeGlyphs";
 import Particles from "./Particles";
+
+// The previous room scene is still available: import { Room } from "./Room" and HeroLights.
 
 const HeroExperience = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
 
+  // shared between the code panel (writes the phase) and the avatar (reacts to it)
+  const moodRef = useRef({ phase: "typing", since: 0 });
+
   return (
     <Canvas
       camera={{ position: [0, 0, 15], fov: 45 }}
-      // ↓ limit pixel ratio so it doesn’t render in crazy high res on mobiles
       dpr={[1, 1.5]}
-      // ↓ render only when needed (on interaction / changes)
-      frameloop="demand"
-      // ↓ usually helps a bit on some GPUs
+      // continuous rendering so the avatar can type, think, react and follow the cursor
+      frameloop="always"
       gl={{ powerPreference: "high-performance", antialias: true }}
     >
-      {/* ambient base light */}
       <ambientLight intensity={0.2} color="#1a1a40" />
 
-      {/* orbit controls */}
       <OrbitControls
         enablePan={false}
-        enableZoom={!isTablet}
-        maxDistance={20}
-        minDistance={5}
-        minPolarAngle={Math.PI / 5}
-        maxPolarAngle={Math.PI / 2}
+        enableZoom={false}
+        minPolarAngle={Math.PI / 2.6}
+        maxPolarAngle={Math.PI / 1.9}
+        minAzimuthAngle={-Math.PI / 5}
+        maxAzimuthAngle={Math.PI / 5}
       />
 
-      {/* Show a small fallback while Room (GLTF) loads */}
-      <Suspense
-        fallback={
-          <mesh>
-            <sphereGeometry args={[0.3, 16, 16]} />
-            <meshBasicMaterial />
-          </mesh>
-        }
-      >
-        {/* Lights can be a bit heavy if you overdo it – keep HeroLights simple */}
-        <HeroLights />
-
-        {/* Particles can be expensive – reduce for mobile/tablet */}
+      <Suspense fallback={null}>
+        <AvatarLights />
         <Particles count={isMobile ? 40 : isTablet ? 70 : 100} />
 
         <group
-          scale={isMobile ? 0.7 : 1}
-          position={[0, -3.5, 0]}
-          rotation={[0, -Math.PI / 4, 0]}
+          scale={isMobile ? 1.1 : 1.45}
+          position={isMobile ? [0, 0.8, 0] : [1.4, 0.6, 0]}
         >
-          <Room />
+          <Avatar moodRef={moodRef} />
+          <CodeGlyphs moodRef={moodRef} position={[0, 0.6, -0.4]} />
+          <CodePanel
+            moodRef={moodRef}
+            position={[-2.7, -1.3, 1.3]}
+            rotation={[-0.1, 0.5, 0]}
+            scale={0.85}
+          />
         </group>
 
-        {/* Preload all assets once they’re requested */}
         <Preload all />
       </Suspense>
     </Canvas>
