@@ -25,7 +25,7 @@ const JOURNEY = [
     year: "2018 – 2021",
     title: "Sainik School Bhubaneswar",
     role: "Class X & XII · Science with Computer",
-    line: "Where discipline, teamwork and the first lines of code began.",
+    line: "Finished Class X and XII with Science and Computer Science.",
     logo: "/images/logos/ssb.png",
     stats: [["83%", "Class X"], ["83%", "Class XII"]],
     coins: ["Logic", "HTML"],
@@ -34,7 +34,7 @@ const JOURNEY = [
     year: "2021 – 2025",
     title: "GITA, Bhubaneswar",
     role: "B.Tech · Computer Science & Engineering",
-    line: "Fell in love with building for the web, and graduated top of the curve.",
+    line: "B.Tech in Computer Science & Engineering, graduating with a 9.2 CGPA.",
     logo: "/images/logos/gita.png",
     stats: [["9.2", "CGPA"]],
     coins: ["C++", "Python"],
@@ -43,7 +43,7 @@ const JOURNEY = [
     year: "Jan 2024",
     title: "UTSAAH · GITA Tech Fest",
     role: "Tech Lead & Developer",
-    line: "Built the whole fest website and led a student tech team.",
+    line: "Built the fest website (registration, schedules, results, gallery) and led the student tech team.",
     logo: "/images/logo-utsaah.jpg",
     stats: [["800 → 1500", "event traffic"], ["5", "member team"]],
     coins: ["React", "Leadership"],
@@ -228,7 +228,7 @@ export default function JourneyIntro() {
             ) : (
               <div className={`jr__flag ${step >= i ? "is-up" : ""}`} aria-hidden="true">
                 <span className="jr__pole" />
-                <span className="jr__cloth">{s.year.split(" ")[0]}</span>
+                <span className="jr__cloth">{s.year.match(/\d{4}/)?.[0]}</span>
               </div>
             )}
             {s.coins?.map((c, k) => {

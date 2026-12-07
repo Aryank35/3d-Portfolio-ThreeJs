@@ -262,7 +262,7 @@
 /* portal */
 .jr__portal {
   position: absolute;
-  left: 30px;
+  left: 44px;
   bottom: 0;
   width: 120px;
   height: 180px;
@@ -305,6 +305,8 @@
   bottom: var(--ground);
   width: 60px;
   height: 110px;
+  scale: 1.45;
+  transform-origin: bottom center;
 }
 
 .jr__player.is-back {
