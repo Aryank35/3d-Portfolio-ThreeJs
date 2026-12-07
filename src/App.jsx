@@ -7,9 +7,11 @@ import ShowcaseSection from "./sections/ShowcaseSection";
 import FeatureCards from "./sections/FeatureCards";
 import Navbar from "./components/NavBar";
 import Education from "./sections/Education";
+import JourneyIntro from "./components/JourneyIntro";
 
 const App = () => (
   <>
+    <JourneyIntro />
     <Navbar />
     <Hero />
     <ShowcaseSection />

@@ -30,15 +30,20 @@ const Particles = ({ count = 200 }) => {
     mesh.current.geometry.attributes.position.needsUpdate = true;
   });
 
-  const positions = new Float32Array(count * 3);
-  particles.forEach((p, i) => {
-    positions[i * 3] = p.position[0];
-    positions[i * 3 + 1] = p.position[1];
-    positions[i * 3 + 2] = p.position[2];
-  });
+  // Built once per particle count, so re-renders don't reset the particles.
+  const positions = useMemo(() => {
+    const arr = new Float32Array(count * 3);
+    particles.forEach((p, i) => {
+      arr[i * 3] = p.position[0];
+      arr[i * 3 + 1] = p.position[1];
+      arr[i * 3 + 2] = p.position[2];
+    });
+    return arr;
+  }, [particles, count]);
 
   return (
-    <points ref={mesh}>
+    // key: a new count needs a fresh geometry (three.js can't resize a buffer)
+    <points ref={mesh} key={count}>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"

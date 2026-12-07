@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>Aryan Kumar Mohapatra | Software Engineer · React & Three.js Developer</title>
+    <title>Aryan Kumar Mohapatra</title>
     <meta
       name="description"
       content="Aryan Kumar Mohapatra is a Software Engineer from Bhubaneswar, India, building interactive 3D web experiences with React, Three.js, TypeScript, Node.js and Python. Explore projects, experience and contact details."
@@ -123,11 +123,40 @@
         ]
       }
     </script>
+    <!-- Styles for the pre-JS boot screen (replaced by React on load) -->
+    <style>
+      html, body { margin: 0; background: #060414; }
+      .seo-content {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+      }
+      .boot {
+        position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 18px; color: #fff;
+        background: linear-gradient(#060414 0%, #140c33 55%, #2a1550 100%);
+        font: 700 13px/1 ui-monospace, Consolas, "Courier New", monospace; letter-spacing: 0.25em;
+      }
+      .boot b { font-size: clamp(26px, 5vw, 48px); letter-spacing: 0.08em; }
+      .boot b span { color: #c792ea; }
+      .boot i {
+        width: min(260px, 60vw); height: 10px; border: 2px solid #4cc9f0; border-radius: 6px;
+        background: repeating-linear-gradient(-45deg, #4cc9f0 0 10px, #7b5cff 10px 20px) 0 0 / 200% 100%;
+        animation: boot-bar 0.8s linear infinite; box-shadow: 0 0 16px rgba(76, 201, 240, 0.4);
+      }
+      .boot small { color: #9aa7c7; animation: boot-blink 0.8s steps(2) infinite; }
+      @keyframes boot-bar { to { background-position: -28px 0; } }
+      @keyframes boot-blink { 50% { opacity: 0.4; } }
+    </style>
   </head>
   <body>
     <div id="root">
-      <!-- Static content for crawlers and link previews; React replaces it on load. -->
-      <main style="font-family: sans-serif; color: #fff; background: #000; padding: 2rem">
+      <div class="boot" aria-hidden="true">
+        <b>ARYAN<span>'S JOURNEY</span></b>
+        <i></i>
+        <small>LOADING PLAYER…</small>
+      </div>
+      <!-- Static content for crawlers and link previews (visually hidden); React replaces it on load. -->
+      <main class="seo-content">
         <h1>Aryan Kumar Mohapatra — Software Engineer</h1>
         <p>
           Hi, I'm Aryan Kumar Mohapatra, a Software Engineer from Bhubaneswar, India. I build
